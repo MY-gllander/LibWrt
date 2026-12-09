@@ -25,6 +25,10 @@ jobs:
 
       - name: Update & install feeds
         run: |
+          GH="https://github.com"
+          echo "src-git passwall_packages ${GH}/Openwrt-Passwall/openwrt-passwall-packages.git;main" >> feeds.conf.default
+          echo "src-git passwall ${GH}/Openwrt-Passwall/openwrt-passwall.git;main" >> feeds.conf.default
+          echo "src-git istore ${GH}/linkease/istore.git;main" >> feeds.conf.default
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
