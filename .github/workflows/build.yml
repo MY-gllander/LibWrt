@@ -31,8 +31,9 @@ jobs:
           echo "src-git istore ${GH}/linkease/istore.git;main" >> feeds.conf.default
           echo "src-git nas ${GH}/linkease/nas-packages.git;master" >> feeds.conf.default
           echo "src-git nas_luci ${GH}/linkease/nas-packages-luci.git;main" >> feeds.conf.default
-          echo "src-git argon ${GH}/jerrykuku/luci-theme-argon.git;main" >> feeds.conf.default
-          echo "src-git argon_cfg ${GH}/jerrykuku/luci-app-argon-config.git;main" >> feeds.conf.default
+          echo "src-git argon ${GH}/jerrykuku/luci-theme-argon.git" >> feeds.conf.default
+          echo "src-git argon_cfg ${GH}/jerrykuku/luci-app-argon-config.git" >> feeds.conf.default
+
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
