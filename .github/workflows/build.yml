@@ -28,31 +28,18 @@ jobs:
           GH="https://github.com"
           echo "src-git passwall_packages ${GH}/Openwrt-Passwall/openwrt-passwall-packages.git;main" >> feeds.conf.default
           echo "src-git passwall ${GH}/Openwrt-Passwall/openwrt-passwall.git;main" >> feeds.conf.default
-          echo "src-git istore ${GH}/linkease/istore.git;main" >> feeds.conf.default
-          echo "src-git nas ${GH}/linkease/nas-packages.git;master" >> feeds.conf.default
-          echo "src-git nas_luci ${GH}/linkease/nas-packages-luci.git;main" >> feeds.conf.default
           echo "src-git argon ${GH}/jerrykuku/luci-theme-argon.git" >> feeds.conf.default
           echo "src-git argon_cfg ${GH}/jerrykuku/luci-app-argon-config.git" >> feeds.conf.default
           ./scripts/feeds update -a
-          find feeds/istore feeds/nas feeds/nas_luci -name "Makefile" -exec sed -i 's/@!USE_APK//g; s/+@PACKAGE_opkg//g; s/+opkg//g; s/+luci-lib-ipkg//g' {} +
           ./scripts/feeds install -a
-
 
       - name: Defconfig and verify packages
         run: |
           cat << 'EOF' >> .config
           CONFIG_PACKAGE_luci-compat=y
-          CONFIG_PACKAGE_luci-lib-ipkg=y
           CONFIG_PACKAGE_luci-theme-argon=y
           CONFIG_PACKAGE_luci-app-argon-config=y
           CONFIG_PACKAGE_luci-i18n-argon-config-zh-cn=y
-          CONFIG_PACKAGE_taskd=y
-          CONFIG_PACKAGE_luci-lib-taskd=y
-          CONFIG_PACKAGE_luci-lib-xterm=y
-          CONFIG_PACKAGE_luci-app-store=y
-          CONFIG_PACKAGE_quickstart=y
-          CONFIG_PACKAGE_luci-app-quickstart=y
-          CONFIG_PACKAGE_luci-i18n-quickstart-zh-cn=y
           CONFIG_PACKAGE_luci-app-passwall=y
           CONFIG_PACKAGE_luci-i18n-passwall-zh-cn=y
           CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Geoview=y
@@ -70,14 +57,13 @@ jobs:
           EOF
           make defconfig
           missing=0
-          for pkg in luci-theme-argon luci-app-store luci-app-quickstart luci-app-passwall luci-app-ipsec-vpnd luci-app-p910nd; do
+          for pkg in luci-theme-argon luci-app-passwall luci-app-ipsec-vpnd luci-app-p910nd; do
             if ! grep -q "^CONFIG_PACKAGE_${pkg}=y" .config; then
               echo "MISSING PACKAGE: $pkg"
               missing=1
             fi
           done
           [ "$missing" = 0 ]
-
 
       - name: Download packages
         run: |
