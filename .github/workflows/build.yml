@@ -33,9 +33,10 @@ jobs:
           echo "src-git nas_luci ${GH}/linkease/nas-packages-luci.git;main" >> feeds.conf.default
           echo "src-git argon ${GH}/jerrykuku/luci-theme-argon.git" >> feeds.conf.default
           echo "src-git argon_cfg ${GH}/jerrykuku/luci-app-argon-config.git" >> feeds.conf.default
-
           ./scripts/feeds update -a
+          find feeds/istore feeds/nas feeds/nas_luci -name "Makefile" -exec sed -i 's/@!USE_APK//g; s/+@PACKAGE_opkg//g; s/+opkg//g; s/+luci-lib-ipkg//g' {} +
           ./scripts/feeds install -a
+
 
       - name: Defconfig and verify packages
         run: |
