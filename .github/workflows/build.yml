@@ -32,6 +32,8 @@ jobs:
           echo "src-git argon_cfg ${GH}/jerrykuku/luci-app-argon-config.git" >> feeds.conf.default
           ./scripts/feeds update -a
           ./scripts/feeds install -a
+          sed -i 's/download-ci-llvm=true/download-ci-llvm=false/g' feeds/packages/lang/rust/Makefile
+
 
       - name: Defconfig and verify packages
         run: |
